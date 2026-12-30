@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: joel-xmd
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: BOT_NAME
+        value: "JOEL XMD"
+      - key: OWNER_NUMBER
+        sync: false
+      - key: PREFIX
+        value: "."
+      - key: MODE
+        value: "public"
+      - key: AUTO_STATUS_VIEW
+        value: "true"
+      - key: AUTO_STATUS_REACT
+        value: "true"
+      - key: AUTO_STATUS_EMOJIS
+        value: "🔥,💚,✨,👏,💯"
+      - key: AUTO_STATUS_SAVE
+        value: "true"
+      - key: ANTI_LINK
+        value: "true"
+      - key: ANTI_DELETE
+        value: "true"
+      - key: SESSION_DATA_B64
+        sync: false
+      - key: PORT
+        value: "8000"
+      - key: KEEP_ALIVE
+        value: "true"

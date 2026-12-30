@@ -1,0 +1,29 @@
+app = "joel-xmd"
+primary_region = "jnb"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  BOT_NAME = "JOEL XMD"
+  PREFIX = "."
+  MODE = "public"
+  PORT = "8000"
+  SESSION_PATH = "/app/data/session.sqlite3"
+  AUTO_STATUS_VIEW = "true"
+  KEEP_ALIVE = "true"
+
+[mounts]
+  source = "joel_xmd_data"
+  destination = "/app/data"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

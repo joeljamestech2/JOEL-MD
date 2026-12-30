@@ -1,0 +1,27 @@
+name: joel-xmd
+type: web
+docker:
+  dockerfile: ./Dockerfile
+ports:
+  - port: 8000
+    protocol: http
+health_checks:
+  - http:
+      path: /health
+      port: 8000
+routes:
+  - path: /
+    port: 8000
+env:
+  - key: BOT_NAME
+    value: "JOEL XMD"
+  - key: PREFIX
+    value: "."
+  - key: MODE
+    value: "public"
+  - key: AUTO_STATUS_VIEW
+    value: "true"
+  - key: PORT
+    value: "8000"
+  - key: KEEP_ALIVE
+    value: "true"

@@ -1,0 +1,20 @@
+services:
+  joel-xmd:
+    build: .
+    container_name: joel-xmd-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PORT=8000
+      - SESSION_PATH=/app/data/session.sqlite3
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./tmp:/app/tmp
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

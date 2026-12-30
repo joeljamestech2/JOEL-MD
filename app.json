@@ -1,0 +1,82 @@
+{
+  "name": "JOEL XMD",
+  "description": "Python Multi-Device WhatsApp Bot ported from https://github.com/joeljamestech2/JOEL-MD with maintained plugins and auto status view.",
+  "repository": "https://github.com/joeljamestech2/JOEL-MD",
+  "keywords": [
+    "whatsapp-bot",
+    "python",
+    "neonize",
+    "joel-xmd",
+    "auto-status-view"
+  ],
+  "stack": "heroku-22",
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    },
+    {
+      "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest.git"
+    }
+  ],
+  "env": {
+    "BOT_NAME": {
+      "description": "Display name of your bot",
+      "value": "JOEL XMD"
+    },
+    "OWNER_NUMBER": {
+      "description": "Owner WhatsApp number with country code (no +)",
+      "value": "255712345678",
+      "required": true
+    },
+    "PREFIX": {
+      "description": "Command prefix symbol",
+      "value": "."
+    },
+    "MODE": {
+      "description": "public or private",
+      "value": "public"
+    },
+    "PAIRING_METHOD": {
+      "description": "pairing_code or qr",
+      "value": "pairing_code"
+    },
+    "PAIRING_PHONE": {
+      "description": "Phone number used to request pairing code",
+      "value": "255712345678"
+    },
+    "AUTO_STATUS_VIEW": {
+      "description": "Automatically view WhatsApp statuses",
+      "value": "true"
+    },
+    "AUTO_STATUS_REACT": {
+      "description": "Auto react to viewed statuses",
+      "value": "true"
+    },
+    "AUTO_STATUS_EMOJIS": {
+      "description": "Comma-separated reaction emojis",
+      "value": "🔥,💚,✨,👏,💯"
+    },
+    "AUTO_STATUS_SAVE": {
+      "description": "Forward viewed status media to owner DM",
+      "value": "true"
+    },
+    "ANTI_LINK": {
+      "description": "Block group invite & spam links",
+      "value": "true"
+    },
+    "ANTI_DELETE": {
+      "description": "Recover revoked messages",
+      "value": "true"
+    },
+    "SESSION_DATA_B64": {
+      "description": "Optional base64 SQLite session for persistent restarts",
+      "required": false
+    }
+  },
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}
